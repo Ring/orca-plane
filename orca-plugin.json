@@ -65,6 +65,7 @@
         "default": "claude",
         "enum": [
           "claude",
+          "cline",
           "codex",
           "gemini",
           "opencode",
@@ -73,6 +74,7 @@
         ],
         "enumLabels": [
           "Claude Code",
+          "Cline",
           "Codex",
           "Gemini",
           "OpenCode",

@@ -55,8 +55,8 @@ affiliated with Plane.
   one tab per Plane project, grouped by state, with search and tag filters. Open any other item of
   the workspace by its key or a pasted Plane URL.
 - **From ticket to agent in one step**: Start creates the workspace and the branch `<KEY-N>-<title>`
-  and launches the agent you pick among those installed (Claude Code, Codex, Gemini, OpenCode,
-  Cursor) or a plain terminal. A prompt template
+  and launches the agent you pick among those installed (Claude Code, Cline, Codex, Gemini,
+  OpenCode, Cursor) or a plain terminal. A prompt template
   setting puts your project's routine in front of the ticket.
 - **Know where every agent is**: each started item shows Working, Needs input or Done; the status bar
   counts the agents that wait for you, and `Mod+Alt+J` takes you to the one that waited longest.
