@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Release 0.2.1" src="https://img.shields.io/badge/release-0.2.1-2563eb?style=flat-square&labelColor=000000">
   <img alt="Orca 1.4.259 or newer" src="https://img.shields.io/badge/orca-%E2%89%A5%201.4.259-334155?style=flat-square&labelColor=000000">
-  <img alt="Plane: Cloud and self-hosted, API v2" src="https://img.shields.io/badge/plane-cloud%20%C2%B7%20self--hosted%20(API%20v2)-334155?style=flat-square&labelColor=000000">
+  <img alt="Plane: Cloud and self-hosted, API v2 or v1" src="https://img.shields.io/badge/plane-cloud%20%C2%B7%20self--hosted%20(API%20v2%20%C2%B7%20v1)-334155?style=flat-square&labelColor=000000">
   <img alt="Plane access: read-only" src="https://img.shields.io/badge/plane%20access-read--only-334155?style=flat-square&labelColor=000000">
   <img alt="TypeScript" src="https://img.shields.io/badge/typescript-plugin-334155?style=flat-square&labelColor=000000&logo=typescript&logoColor=white">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-334155?style=flat-square&labelColor=000000">
@@ -60,9 +60,9 @@ affiliated with Plane.
   setting puts your project's routine in front of the ticket.
 - **Know where every agent is**: each started item shows Working, Needs input or Done; the status bar
   counts the agents that wait for you, and `Mod+Alt+J` takes you to the one that waited longest.
-- **Upgrade note**: needs Orca 1.4.259 or newer and a Plane server with API v2 (Plane Cloud or a
-  recent self-hosted Plane). The plugin never changes your work items; for agents that should,
-  see [Let agents use Plane](#-let-agents-use-plane).
+- **Upgrade note**: needs Orca 1.4.259 or newer and a Plane server that serves API v2 or v1
+  (Plane Cloud, or any self-hosted Plane, Community Edition included). The plugin never changes
+  your work items; for agents that should, see [Let agents use Plane](#-let-agents-use-plane).
 
 ## 🚀 Key features
 
@@ -133,7 +133,8 @@ says so in a notification.
 ## ⚡ Quick start
 
 You need [Orca](https://orca.dev) 1.4.259 or newer with its `orca` CLI on `PATH`, and a Plane
-workspace on Plane Cloud or on a self-hosted Plane server that serves API v2.
+workspace on Plane Cloud or on a self-hosted Plane server that serves API v2 or v1. Community
+Edition serves only v1: the plugin reads each project's issues there and filters them itself.
 
 ```bash
 # Install the plugin; Orca prints the access it asks for, approve it
@@ -180,7 +181,7 @@ data, as the Start prompt does.
 
 ```mermaid
 flowchart TB
-    plane(["<b>Plane</b> · API v2<br/>Cloud or self-hosted<br/>read only"])
+    plane(["<b>Plane</b> · API v2 or v1<br/>Cloud or self-hosted<br/>read only"])
 
     subgraph plugin["Plane for Orca"]
         direction LR
@@ -207,9 +208,10 @@ flowchart TB
 
 - **Connect**: the worker checks the server address and the token, stores the token in Orca's
   secrets and sends it only to that server.
-- **List**: the worker reads the items assigned to you with Plane's API v2, keeps the last list and
-  refreshes it in the background; the panel and the status bar read from the worker, never from
-  Plane.
+- **List**: the worker reads the items assigned to you with Plane's API (v2 where the server has it,
+  v1 on Community Edition, which has no workspace-wide list and no server-side filters), keeps the
+  last list and refreshes it in the background; the panel and the status bar read from the worker,
+  never from Plane.
 - **Start**: the panel confirms the project, the agent and the prompt; the worker asks Orca for the
   workspace and its branch, launches the agent with the ticket fenced as untrusted data, and logs
   the attempt.

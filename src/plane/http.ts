@@ -1,7 +1,10 @@
 // The only way the plugin talks to Plane: every request is bound to one connection's API base,
 // carries its token in X-API-Key, never follows a redirect, and fails with a classified error.
 
-export type Conn = { apiBase: string; token: string }
+/** The Plane REST API flavor a connection speaks: v2 (Cloud, Commercial) or v1 (Community serves only v1). */
+export type ApiFlavor = 'v2' | 'v1'
+
+export type Conn = { apiBase: string; token: string; flavor?: ApiFlavor }
 
 export type ErrorKind =
   | 'auth'
@@ -101,8 +104,9 @@ async function once(conn: Conn, url: string, outer?: AbortSignal): Promise<unkno
 function parse(response: Response, body: string, token: string): unknown {
   const status = response.status
   const type = response.headers.get('content-type') ?? ''
+  // An HTML page means this is a web app, not the API: no flavor of it answers JSON here.
   if (type.includes('text/html') || /^\s*</.test(body)) {
-    throw new PlaneError('unsupported_server', 'The server did not answer as Plane API v2.', status)
+    throw new PlaneError('unsupported_server', 'The server did not answer as the Plane API.', status)
   }
   let json: unknown
   try {

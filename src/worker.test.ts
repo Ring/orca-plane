@@ -120,13 +120,13 @@ test('unknown workspace: nothing saved, says the workspace was not found', async
   assert.equal(error, 'Workspace "truelogic" was not found.')
 })
 
-test('server without API v2: HTML or a 404 on users/me', async () => {
+test('server without a supported API: HTML, or a 404 on users/me in both flavors', async () => {
   for (const answer of [
     { status: 200, body: '<!DOCTYPE html><html>', headers: { 'content-type': 'text/html' } },
     { status: 404, json: { detail: 'Not found.' } }
   ]) {
     const { error } = await refused((url) => (url.pathname.endsWith('/users/me/') ? answer : undefined) as never)
-    assert.equal(error, 'This server is not supported: it does not serve Plane API v2.')
+    assert.equal(error, 'This server is not supported: it serves neither Plane API v2 nor v1.')
   }
 })
 

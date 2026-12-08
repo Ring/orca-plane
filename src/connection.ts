@@ -3,7 +3,7 @@
 // generation counter so results that started under an older connection are dropped.
 import type { OrcaWorkerApi } from 'orca/worker'
 import { listMyOpenItems, me } from './plane/api'
-import { type Conn, PlaneError } from './plane/http'
+import { type ApiFlavor, type Conn, PlaneError } from './plane/http'
 import { normalizeServer, normalizeSlug, type UrlError } from './plane/url'
 import type { ConnectInput, ConnectionStatus, Result } from './protocol'
 
@@ -12,6 +12,8 @@ const SECRET = 'connection'
 export type Connection = Conn & {
   appBase: string
   hostKind: 'cloud' | 'self-hosted'
+  /** Which Plane API answered on this server when the connection was made. */
+  flavor: ApiFlavor
   slug: string
   userId: string
   userName: string
@@ -44,7 +46,7 @@ function connectError(error: unknown, slug: string): string {
     case 'not_found':
       return `Workspace "${slug}" was not found.`
     case 'unsupported_server':
-      return 'This server is not supported: it does not serve Plane API v2.'
+      return 'This server is not supported: it serves neither Plane API v2 nor v1.'
     default:
       return error.message
   }
@@ -93,7 +95,7 @@ export class Connections {
     } catch {
       return null
     }
-    const { token, apiBase, appBase, hostKind, slug, userId, userName } = saved
+    const { token, apiBase, appBase, hostKind, flavor, slug, userId, userName } = saved
     if (
       typeof token !== 'string' ||
       typeof apiBase !== 'string' ||
@@ -106,7 +108,8 @@ export class Connections {
       return null
     }
     const id = await connectionId(apiBase, slug, userId)
-    return { token, apiBase, appBase, hostKind, slug, userId, userName, id }
+    // A record saved before v1 support can only be a v2 one.
+    return { token, apiBase, appBase, hostKind, flavor: flavor === 'v1' ? 'v1' : 'v2', slug, userId, userName, id }
   }
 
   private locked<T>(task: () => Promise<T>): Promise<T> {
@@ -137,11 +140,11 @@ export class Connections {
       if (!token) return { ok: false, error: 'Enter a personal access token.' }
 
       const candidate: Conn = { apiBase: urls.apiBase, token }
-      let user: { id: string; displayName: string }
+      let user: { id: string; displayName: string; flavor: ApiFlavor }
       try {
-        // users/me first: a 404 there means no v2, a 404 on the list then means no such workspace.
+        // users/me first: it tells the API flavor, and a 404 on the list then means no such workspace.
         user = await me(candidate)
-        await listMyOpenItems(candidate, slug, user.id, { maxPages: 1 })
+        await listMyOpenItems({ ...candidate, flavor: user.flavor }, slug, user.id, { maxPages: 1 })
       } catch (error) {
         return { ok: false, error: connectError(error, slug) }
       }
@@ -150,6 +153,7 @@ export class Connections {
         apiBase: urls.apiBase,
         appBase: urls.appBase,
         hostKind: urls.hostKind,
+        flavor: user.flavor,
         slug,
         userId: user.id,
         userName: user.displayName

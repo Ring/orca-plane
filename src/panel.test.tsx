@@ -93,7 +93,7 @@ test('each connect error is shown and the token field is empty again', async () 
   for (const error of [
     'The token is invalid.',
     'Workspace "nope" was not found.',
-    'This server is not supported: it does not serve Plane API v2.',
+    'This server is not supported: it serves neither Plane API v2 nor v1.',
     'Refused: plain http is allowed only to this machine (localhost). Use https://.',
     'A protected key store is required: Orca reports that secrets cannot be encrypted on this system.'
   ]) {
