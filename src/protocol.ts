@@ -58,6 +58,7 @@ export type AgentChoice = { value: string; label: string }
 /** The agents Start knows, as Orca agent ids with the command that runs each (design D8). */
 export const KNOWN_AGENTS = [
   { value: 'claude', label: 'Claude Code', command: 'claude' },
+  { value: 'cline', label: 'Cline', command: 'cline' },
   { value: 'codex', label: 'Codex', command: 'codex' },
   { value: 'gemini', label: 'Gemini', command: 'gemini' },
   { value: 'opencode', label: 'OpenCode', command: 'opencode' },

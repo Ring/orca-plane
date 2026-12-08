@@ -3,7 +3,7 @@
   "id": "plane",
   "name": "Plane for Orca",
   "version": "0.2.1",
-  "description": "Your open Plane work items in Orca's sidebar: see what is assigned to you, read an item, and start a coding agent on it in a new workspace. Plane Cloud or self-hosted (API v2). Not affiliated with Plane.",
+  "description": "Your open Plane work items in Orca's sidebar: see what is assigned to you, read an item, and start a coding agent on it in a new workspace. Plane Cloud or self-hosted (API v2 or v1). Not affiliated with Plane.",
   "author": {
     "name": "decadance-dance",
     "url": "https://github.com/decadance-dance"
@@ -65,6 +65,7 @@
         "default": "claude",
         "enum": [
           "claude",
+          "cline",
           "codex",
           "gemini",
           "opencode",
@@ -73,6 +74,7 @@
         ],
         "enumLabels": [
           "Claude Code",
+          "Cline",
           "Codex",
           "Gemini",
           "OpenCode",
