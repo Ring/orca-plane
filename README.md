@@ -5,7 +5,7 @@
 <h3 align="center">Your Plane work items in Orca's sidebar, one click from ticket to coding agent</h3>
 
 <p align="center">
-  <img alt="Release 0.2.1" src="https://img.shields.io/badge/release-0.2.1-2563eb?style=flat-square&labelColor=000000">
+  <img alt="Release 0.2.2" src="https://img.shields.io/badge/release-0.2.2-2563eb?style=flat-square&labelColor=000000">
   <img alt="Orca 1.4.259 or newer" src="https://img.shields.io/badge/orca-%E2%89%A5%201.4.259-334155?style=flat-square&labelColor=000000">
   <img alt="Plane: Cloud and self-hosted, API v2 or v1" src="https://img.shields.io/badge/plane-cloud%20%C2%B7%20self--hosted%20(API%20v2%20%C2%B7%20v1)-334155?style=flat-square&labelColor=000000">
   <img alt="Plane access: read-only" src="https://img.shields.io/badge/plane%20access-read--only-334155?style=flat-square&labelColor=000000">
@@ -43,7 +43,12 @@ affiliated with Plane.
 
 ## 📣 Recent updates
 
-### 🔥 2026.11.19: Plane for Orca 0.2.1, a page in Orca's plugin directory
+### 🔥 2026.12.08: Plane for Orca 0.2.2, self-hosted Community Edition and Cline
+- **Community Edition works**: a self-hosted Plane that serves only API v1 (the Community build)
+  connects like Plane Cloud; the plugin reads its items project by project.
+- **Cline in Start**: the default-agent setting and the installed-agent check now offer Cline.
+
+### 2026.11.19: Plane for Orca 0.2.1, a page in Orca's plugin directory
 - **See it before you install it**: the plugin's page on [orca.dev/plugins](https://orca.dev/plugins)
   has an icon, a cover and screenshots of the panel in light and dark themes.
 
@@ -138,7 +143,7 @@ Edition serves only v1: the plugin reads each project's issues there and filters
 
 ```bash
 # Install the plugin; Orca prints the access it asks for, approve it
-orca plugin install decadance-dance/orca-plane@0.2.1
+orca plugin install decadance-dance/orca-plane@0.2.2
 ```
 
 1. In Plane, open **Profile settings → Personal Access Tokens** and create a token **only for this
